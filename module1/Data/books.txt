@@ -1,0 +1,2 @@
+Book|Narnia|C.S.Lewis|1950
+EBook|Narnia|C.S.Lewis|1950|50
