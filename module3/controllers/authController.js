@@ -1,4 +1,3 @@
-// controllers/authController.js
 import bcrypt from "bcrypt";
 import { registerUser, findUserByUsername } from "../models/userModel.js";
 

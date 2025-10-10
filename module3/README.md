@@ -16,3 +16,4 @@ This project was created by **Santiago Benjamín Irigoyen** for Module 3: Web Ap
    ```bash
    npm install
    npm start
+   psql -U your_user -f db/init.sql

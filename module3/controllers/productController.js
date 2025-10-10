@@ -1,4 +1,3 @@
-// controllers/productController.js
 import {
   getProducts,
   addProduct,

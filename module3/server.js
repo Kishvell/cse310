@@ -1,7 +1,4 @@
 // server.js
-// Main entry point for Module #3 Web App
-// Author: Santiago Benjamín Irigoyen
-
 import express from "express";
 import session from "express-session";
 import flash from "connect-flash";
@@ -16,7 +13,6 @@ dotenv.config();
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -30,9 +26,10 @@ app.use(
     saveUninitialized: false,
   })
 );
+
 app.use(flash());
 
-// Flash message locals
+// Flash messages
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");

@@ -1,6 +1,3 @@
-// models/db.js
-// PostgreSQL connection setup
-
 import pg from "pg";
 import dotenv from "dotenv";
 dotenv.config();

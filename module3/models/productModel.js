@@ -1,6 +1,3 @@
-// models/productModel.js
-// CRUD operations for products
-
 import { pool } from "./db.js";
 
 export async function getProducts() {

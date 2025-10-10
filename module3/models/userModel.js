@@ -1,6 +1,3 @@
-// models/userModel.js
-// Functions for managing users
-
 import bcrypt from "bcrypt";
 import { pool } from "./db.js";
 
