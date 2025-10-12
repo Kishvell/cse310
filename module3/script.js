@@ -211,10 +211,33 @@ function renderWork(parent, universe, w){
   const addChar = document.createElement('i'); addChar.className='fa-solid fa-user-plus'; addChar.title='Add Character';
   addChar.onclick = e=>{ e.stopPropagation(); openModal('Add Character','', val=>{ const c={id:Date.now(), name:val, description:'', media:[]}; w.characters.push(c); renderUniverses(); saveData(); notify('Character added!'); }); };
 
+  const addMedia = document.createElement('i');
+  addMedia.className = 'fa-solid fa-upload';
+  addMedia.title = 'Add Media';
+  addMedia.style.cursor = 'pointer';
+  addMedia.onclick = e => {
+    e.stopPropagation();
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*,video/*';
+    fileInput.onchange = () => {
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        w.media.push({ name: file.name, url: reader.result });
+        renderUniverses();
+        saveData();
+        notify('Media uploaded!');
+      };
+      reader.readAsDataURL(file);
+    };
+    fileInput.click();
+  };
+
   const del = document.createElement('i'); del.className='fa-solid fa-trash'; del.title='Delete Work';
   del.onclick = e=>{ universe.works=universe.works.filter(wo=>wo.id!==w.id); renderUniverses(); saveData(); notify('Work deleted!'); };
 
-  icons.append(editTitle, editDesc, addChar, del);
+  icons.append(editTitle, editDesc, addChar, addMedia, del);
   header.appendChild(icons);
   card.appendChild(header);
 
@@ -230,10 +253,32 @@ function renderWork(parent, universe, w){
     const editDescC = document.createElement('i'); editDescC.className='fa-solid fa-align-left'; editDescC.title='Edit Description';
     editDescC.onclick = ()=> openModal('Edit Character Description', c.description, val=>{ c.description=val; renderUniverses(); saveData(); notify('Character updated!'); });
 
+    const addMediaC = document.createElement('i');
+    addMediaC.className = 'fa-solid fa-upload';
+    addMediaC.title = 'Add Media';
+    addMediaC.style.cursor = 'pointer';
+    addMediaC.onclick = () => {
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*,video/*';
+      fileInput.onchange = () => {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
+        reader.onload = () => {
+          c.media.push({ name: file.name, url: reader.result });
+          renderUniverses();
+          saveData();
+          notify('Media uploaded!');
+        };
+        reader.readAsDataURL(file);
+      };
+      fileInput.click();
+    };
+
     const delC = document.createElement('i'); delC.className='fa-solid fa-trash'; delC.title='Delete Character';
     delC.onclick = ()=>{ w.characters=w.characters.filter(ch=>ch.id!==c.id); renderUniverses(); saveData(); notify('Character deleted!'); };
 
-    cIcons.append(editDescC, delC);
+    cIcons.append(editDescC, addMediaC, delC);
     cHeader.appendChild(cIcons);
     cDiv.appendChild(cHeader);
 
