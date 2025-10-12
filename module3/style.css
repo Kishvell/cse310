@@ -43,6 +43,12 @@ header h1 {
     font-size: 1.5rem;
 }
 
+#header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 header i,
 header a.btn {
     cursor: pointer;
@@ -157,7 +163,6 @@ main {
     word-break: break-all;
 }
 
-/* Modal */
 .modal {
     display: none;
     position: fixed;
@@ -199,7 +204,6 @@ main {
     margin-top: 0.5rem;
 }
 
-/* Notifications */
 #notifications .notification {
     position: fixed;
     bottom: 1rem;
@@ -218,7 +222,6 @@ main {
     background-color: #e53935;
 }
 
-/* Responsive */
 @media (max-width: 600px) {
     .card-content {
         margin-left: 0.5rem;
@@ -227,5 +230,10 @@ main {
     .top-bar {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    #header-buttons {
+        flex-direction: column;
+        gap: 0.3rem;
     }
 }

@@ -23,48 +23,34 @@ function saveData() {
 }
 
 // --- NOTIFICATIONS ---
-function notify(message) {
+function notify(message, type='success') {
   const notif = document.createElement('div');
+  notif.className = `notification ${type==='error' ? 'error':''}`;
   notif.textContent = message;
-  notif.style.position = 'fixed';
-  notif.style.bottom = '1rem';
-  notif.style.right = '1rem';
-  notif.style.backgroundColor = '#4caf50';
-  notif.style.color = '#fff';
-  notif.style.padding = '0.5rem 1rem';
-  notif.style.borderRadius = '5px';
-  notif.style.boxShadow = '0 2px 5px rgba(0,0,0,0.3)';
-  notif.style.zIndex = 1000;
-  document.body.appendChild(notif);
+  document.getElementById('notifications').appendChild(notif);
   setTimeout(() => notif.remove(), 2000);
 }
 
-// --- MODAL FUNCTION FOR INPUT ---
+// --- MODAL FUNCTION ---
 function openModal(title, value='', callback){
-  const modal = document.createElement('div');
-  modal.style.position='fixed';
-  modal.style.top='0'; modal.style.left='0'; modal.style.width='100%'; modal.style.height='100%';
-  modal.style.background='rgba(0,0,0,0.5)'; modal.style.display='flex'; modal.style.justifyContent='center'; modal.style.alignItems='center';
-  modal.style.zIndex='1000';
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalInput = document.getElementById('modal-input');
+  const modalForm = document.getElementById('modal-form');
 
-  const box = document.createElement('div');
-  box.style.background='#fff'; box.style.padding='1rem'; box.style.borderRadius='8px'; box.style.minWidth='300px';
+  modalTitle.textContent = title;
+  modalInput.value = value;
+  modal.style.display = 'block';
+  modalInput.focus();
 
-  const h = document.createElement('h3'); h.textContent=title;
-  const input = document.createElement('input'); input.type='text'; input.value=value;
-  input.style.width='100%'; input.style.padding='0.4rem'; input.style.marginTop='0.5rem';
-  const btnDiv = document.createElement('div'); btnDiv.style.marginTop='0.5rem'; btnDiv.style.textAlign='right';
-  const ok = document.createElement('button'); ok.textContent='OK'; ok.style.marginRight='0.5rem';
-  const cancel = document.createElement('button'); cancel.textContent='Cancel';
-
-  ok.onclick = () => { if(input.value.trim() !== ''){ callback(input.value.trim()); document.body.removeChild(modal); } };
-  cancel.onclick = () => { document.body.removeChild(modal); };
-
-  btnDiv.append(ok,cancel);
-  box.append(h,input,btnDiv);
-  modal.appendChild(box);
-  document.body.appendChild(modal);
-  input.focus();
+  modalForm.onsubmit = (e)=>{
+    e.preventDefault();
+    if(modalInput.value.trim()!=='') {
+      callback(modalInput.value.trim());
+      modal.style.display='none';
+    }
+  };
+  document.getElementById('modal-close').onclick = ()=> modal.style.display='none';
 }
 
 // --- ADD LANGUAGE ---
@@ -109,7 +95,46 @@ function searchAll(query){
   });
 }
 
-// --- RENDER LANGUAGES ---
+// --- EXPORT / IMPORT DATA ---
+const exportBtn = document.getElementById('export-btn');
+exportBtn.onclick = () => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'multiverse_backup.json';
+  a.click();
+  notify('Data exported!');
+};
+
+const importBtn = document.getElementById('import-btn');
+const importInput = document.createElement('input');
+importInput.type = 'file';
+importInput.accept = '.json';
+importInput.style.display = 'none';
+importInput.onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if (Array.isArray(imported)) {
+        data = imported;
+        saveData();
+        renderLanguages();
+        renderUniverses();
+        notify('Data imported!');
+      } else notify('Invalid file format', 'error');
+    } catch {
+      notify('Import failed: Invalid JSON', 'error');
+    }
+  };
+  reader.readAsText(file);
+};
+document.body.appendChild(importInput);
+importBtn.onclick = () => importInput.click();
+
+// --- RENDER FUNCTIONS ---
 function renderLanguages(){
   languageBar.innerHTML='';
   data.forEach(lang=>{
@@ -133,7 +158,6 @@ function renderLanguages(){
   });
 }
 
-// --- RENDER UNIVERSES ---
 function renderUniverses(){
   universesContainer.innerHTML='';
   if(!selectedLanguageId) return;
@@ -141,7 +165,6 @@ function renderUniverses(){
   lang.universes.forEach(u=> renderUniverse(u, u.works));
 }
 
-// --- RENDER SINGLE UNIVERSE ---
 function renderUniverse(u, worksToShow){
   const card = document.createElement('div'); card.className='card';
   const header = document.createElement('div'); header.className='card-header';
@@ -174,7 +197,6 @@ function renderUniverse(u, worksToShow){
   universesContainer.appendChild(card);
 }
 
-// --- RENDER WORK ---
 function renderWork(parent, universe, w){
   const card = document.createElement('div'); card.className='card'; card.style.marginLeft='1rem';
   const header = document.createElement('div'); header.className='card-header'; header.innerHTML=`<span>${w.title}</span>`;
