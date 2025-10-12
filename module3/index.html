@@ -12,20 +12,37 @@
 <body>
     <header>
         <h1>Multiverse Database</h1>
-        <i class="fa-solid fa-moon" id="theme-toggle"></i>
+        <i class="fa-solid fa-moon" id="theme-toggle" aria-label="Toggle theme"></i>
     </header>
 
     <main>
         <div class="top-bar">
-            <input type="text" id="search-input" placeholder="Search...">
-            <button id="add-language" class="language-btn">
+            <input type="text" id="search-input" placeholder="Search..."
+                aria-label="Search universes, works, characters">
+            <button id="add-language" class="btn" aria-label="Add language">
                 <i class="fa-solid fa-plus"></i> Language
             </button>
         </div>
+
         <div class="language-bar" id="language-bar"></div>
         <div id="universes-container"></div>
-        <i class="fa-solid fa-plus-circle" id="add-universe" title="Add Universe"></i>
+        <i class="fa-solid fa-plus-circle" id="add-universe" title="Add Universe" aria-label="Add Universe"></i>
     </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="modal-close">&times;</span>
+            <h2 id="modal-title"></h2>
+            <form id="modal-form">
+                <input type="text" id="modal-input" placeholder="" required>
+                <button type="submit" class="btn">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notifications"></div>
 
     <script src="./script.js"></script>
 </body>
